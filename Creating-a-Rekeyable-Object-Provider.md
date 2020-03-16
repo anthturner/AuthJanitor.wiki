@@ -6,7 +6,7 @@ A Rekeyable Object Provider is a provider which contains logic to regenerate a k
 [Provider(Name = "My First RKO Provider",
             IconClass = "fa fa-gears",
             Description = "This is the first RKO provider I wrote!")]
-public class MyFirstRKOProvider : ApplicationLifecycleProvider<MyFirstProviderConfiguration>
+public class MyFirstRKOProvider : RekeyableObjectProvider<MyFirstProviderConfiguration>
 {
     public override Task<RegeneratedSecret> Rekey(TimeSpan requestedValidPeriod)
     {
