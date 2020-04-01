@@ -7,12 +7,14 @@ An Application Lifecycle Provider is a provider which contains logic to manage t
 [Provider(Name = "My First ALC Provider",
             IconClass = "fa fa-gears",
             Description = "This is the first ALC provider I wrote!")]
+[ProviderImage(MY_PROVIDERS_SVG_LOGO_STRING)]
 public class MyFirstALCProvider : ApplicationLifecycleProvider<MyFirstProviderConfiguration>
 {
-    public override Task BeforeRekeying()
+    public override Task BeforeRekeying(List<RegeneratedSecret> temporaryUseSecrets)
     {
         // This method is called prior to any rekeyings occurring.
-        // When working with multiple providers, all Application Lifecycle Providers will have BeforeRekeying() invoked (potentially in parallel).
+        // A list of temporary secrets, from the RekeyableObjectProviders, is passed as an argument to be used temporarily during the rekeying operation.
+        // When working with multiple providers, all Application Lifecycle Providers will have BeforeRekeying invoked (potentially in parallel).
         return Task.FromResult(true);
     }
 
