@@ -38,7 +38,7 @@ public class MyFirstALCProvider : ApplicationLifecycleProvider<MyFirstProviderCo
         return Task.FromResult(true);
     }
 
-    public override Task<bool> Test()
+    public override Task Test()
     {
         // This optional method is called before any rekeying action, to ensure the credentials provided are sufficient to perform
         //   the requested action. If not specified, the test will always pass.
