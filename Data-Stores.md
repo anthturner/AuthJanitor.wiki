@@ -1,7 +1,7 @@
 AuthJanitor persists core objects, like Resources, ManagedSecrets, and RekeyingTasks, via a DataStore Provider. This provider is expected to maintain the state of these objects, as well as handling things like integrity/consistency, and synchronizing parallel operations. By default, the AuthJanitor Automation tools use `BlobDataStore<TModel>`. All objects which can be used with a DataStore Provider must inherit from `IAuthJanitorModel`, which enforces the use of a `Guid` type for a unique `ObjectId`.
 
-## Creating a new Notification Provider
-Creating a new Secure Storage Provider is accomplished by extending the `IDataStore<TModel>` interface:
+## Creating a new Data Store Provider
+Creating a new Data Store Provider is accomplished by extending the `IDataStore<TModel>` interface:
 
 ```csharp
 /// <summary>
