@@ -1,4 +1,4 @@
-![AuthJanitor Logo](../../blob/master/docs/assets/img/AJLogoDark.png?raw=true)
+![AuthJanitor Logo](../blob/master/docs/assets/img/AJLogoDark.png?raw=true)
 
 ![.NET Core](https://github.com/anthturner/AuthJanitor/workflows/.NET%20Core/badge.svg?branch=master)
 
@@ -36,7 +36,7 @@ Similar to the Just-in-Time strategy above, the AuthJanitor Agent's identity con
 When this strategy is used, the AuthJanitor Agent accepts HTTP requests from an external service. This request must contain the ObjectId of the Managed Secret, as well as what the external service believes the Managed Secret's nonce to be. If that nonce is valid, the Agent will return `0`. If it is invalid (i.e. the Managed Secret has been rotated, and a new nonce generated), the Agent will return `1`. The expectation is that the external service will reach out independently to a location where the secret material is stored to retrieve it. This may mean reloading an application to re-cache the value of a secret from Key Vault, for example.
 
 ### Secret Rotation Process
-![Secret Rotation Process](../../blob/master/docs/assets/img/SecretRotationWorkflow.png?raw=true)
+![Secret Rotation Process](../blob/master/docs/assets/img/SecretRotationWorkflow.png?raw=true)
 
 ## Glossary of Terms
 #### Provider
