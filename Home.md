@@ -10,6 +10,9 @@ Manage the lifecycle of your application secrets in Azure with ease. Migrate to 
 
 ### :unlock: Learn more about how AuthJanitor can improve the security around your application secrets [here](/anthturner/AuthJanitor/wiki/Authentication-Authorization-Concepts).
 
+### Secret Rotation Process
+![Secret Rotation Process](../blob/master/docs/assets/img/SecretRotationWorkflow.png?raw=true)
+
 ## Glossary of Terms
 #### Provider
 A module which implements some functionality, either to handle an **Application Lifecycle** or rekey a **Rekeyable Object**.
