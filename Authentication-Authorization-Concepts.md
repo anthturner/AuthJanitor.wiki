@@ -1,7 +1,11 @@
 To promote the most possible flexibility while still allowing for a high-security, high-observability model, AuthJanitor allows for multiple modes of confirming a rekeying operation.
 
 # Administrator Signs Off Just-in-Time
-In this mode, an Administrator user authenticates to the AuthJanitor Administrator application and manually reviews the tasks and risks associated with each. The Administrator approves the action and as a part of the approval request, an On-Behalf-Of Token is used to perform actions against the Azure subscription as the Administrator.
+Queued Rekeying Tasks using this strategy must be approved by an administrator. To provide the administrator with the proper knowledge to either approve or deny the Rekeying Task, all Providers are required to provide an Action Description and a scored list of Risks to help the administrator user understand the impact of their approval.
+
+Once an administrator reviews this information, they can approve the actions, which are then executed in the administrator's user context using on-behalf-of access tokens. Approaching application secret rotation in this way allows for traceability of the actions performed back to the administrator approving them.
+
+Using only Administrator-driven strategies is recommended, as it prevents the need for granting overly broad access to a service principal or managed identity.
 
 ## Advantages 👍
 - Traceability of the Administrator user approving the Rekeying Task
@@ -13,18 +17,20 @@ In this mode, an Administrator user authenticates to the AuthJanitor Administrat
 - On-behalf-of actions don't work with B2C tenants and require admin consent
 
 # Administrator Caches Sign-Off Token
-In this mode, an Administrator authenticates to the AuthJanitor Administrator application, manually reviews the tasks and risks, and stores an access token with the appropriate rights to a secure storage (preferably Key Vault). This token must have a valid period such that at the time a Managed Secret can be rekeyed, that token will be used to perform the actions and subsequently shredded.
+Similar to "Administrator Signs Off Just-in-Time" above, this approach uses an on-behalf-of token to act as the administrator for automated actions. However, this approach persists an access token/refresh token using a Secure Storage Provider (and optional Persistence Encryption). When the scheduled window arrives, the token is retrieved, used, and destroyed (if the rotation succeeded).
+
+This method is less secure than signing off just-in-time, as a credential is saved for future use. However, it does allow for business continuity to dictate the secret rotation strategy, by setting availability windows. This could be used to only rotate secrets on weekends, for example.
 
 ## Advantages 👍
 - All of the same advantages as Administrator Signs Off Just-in-Time
 - Rekeying tasks can be performed semi-automatically; as long as an Administrator logs in within the window of time prior to expiry, these tasks can be run at any time within the expiry window of the access token.
 
 ## Disadvantages 👎
-- Access token must be stored in a way which is readable for some amount of time between when the Administrator generates the token and when it is used. There is a risk of compromise of the access token from this storage media.
+- Access token must be stored in a way which is readable for some amount of time between when the Administrator generates the token and when it is used. There is a risk of compromise of the access token from this storage media; mitigation is performed through encryption and secure storage providers.
 - On-behalf-of actions don't work with B2C tenants and require admin consent.
 
 # AuthJanitor Agent Rekeys Just-in-Time
-In this mode, the AuthJanitor Agent Functions application uses its Managed Identity/Service Principal to perform actions to rekey a service or object and manage the consuming application's lifecycle. The rekeying operation is performed moments before the Managed Secret expires.
+When this strategy is used, the AuthJanitor Agent's identity context is used to perform the secret rotation. Immediately prior to the expiry of the Managed Secret, the Agent will execute the secret rotation.
 
 ## Advantages 👍
 - Administrators can be completely hands-off the operation, as it is all run under the context of the AuthJanitor Agent.
@@ -33,7 +39,7 @@ In this mode, the AuthJanitor Agent Functions application uses its Managed Ident
 - Requires that the AuthJanitor Agent have broad permissions over the Azure subscription. While every effort is made to mitigate issues, including limiting inputs to the Agent application, a compromise of the Agent or its credentials would permit an attacker to have as much management-level access as the Agent's identity.
 
 # AuthJanitor Agent Rekeys on an Availability Schedule
-In this mode, the AuthJanitor Agent Functions application uses its Managed Identity/Service Principal to perform actions to rekey a service or object and manage the consuming application's lifecycle. The rekeying operation is performed based on Administrator-defined windows of time as close as possible to when the Managed Secret expires.
+Similar to the Just-in-Time strategy above, the AuthJanitor Agent's identity context is used to perform the secret rotation. However, this is done on a given schedule based on availability windows during which the secret rotation can occur.
 
 ## Advantages 👍
 - Same as AuthJanitor Agent Rekeys Just-in-Time.
@@ -43,7 +49,7 @@ In this mode, the AuthJanitor Agent Functions application uses its Managed Ident
 - Same as AuthJanitor Agent Rekeys Just-in-Time.
 
 # AuthJanitor Agent Rekeys When Prompted by an External Signal
-In this mode, the AuthJanitor Agent can receive HTTP requests from resources which can access the Agent's VNET. When a request is made, it sends the Managed Secret ID and what the application believes is the current nonce. If the nonce is invalid (i.e. the secret has been rekeyed, so the application is using an out-of-date key) the Agent HTTP response will indicate either that the secret has been rekeyed already, or that the rekeying is in progress, and so the application will need to make subsequent requests until the operation completes. The AuthJanitor Agent does not send Managed Secret details; it is merely a means to validate the known version of a Managed Secret.
+When this strategy is used, the AuthJanitor Agent accepts HTTP requests from an external service. This request must contain the ObjectId of the Managed Secret, as well as what the external service believes the Managed Secret's nonce to be. If that nonce is valid, the Agent will return 0. If it is invalid (i.e. the Managed Secret has been rotated, and a new nonce generated), the Agent will return 1. The expectation is that the external service will reach out independently to a location where the secret material is stored to retrieve it. This may mean reloading an application to re-cache the value of a secret from Key Vault, for example.
 
 ## Advantages 👍
 - Provides more granular control over the lifecycle of an application's secrets by a generic HTTP validation URL
