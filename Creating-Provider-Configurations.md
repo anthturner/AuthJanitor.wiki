@@ -9,9 +9,9 @@ public class MyProviderConfiguration : AuthJanitorProviderConfiguration
 {
     public enum SampleEnum
     {
-        [DisplayName("Red")]    RedColor,
-        [DisplayName("Green")]  GreenColor,
-        [DisplayName("Blue")]   BlueColor
+        [Description("Red")]    RedColor,
+        [Description("Green")]  GreenColor,
+        [Description("Blue")]   BlueColor
     }
 
     [DisplayName("String Array")]
@@ -25,26 +25,5 @@ public class MyProviderConfiguration : AuthJanitorProviderConfiguration
     [DisplayName("Example Enumeration")]
     [Description("This describes some colors.")]
     public SampleEnum Enumeration { get; set; }
-
-    public override string GetDescriptiveString()
-    {
-        return $"My First Provider Configuration: {string.Join(", ", StringArray)}";
-    }
-
-    public override IList<RiskyConfigurationItem> GetRiskyConfigurations()
-    {
-        List<RiskyConfigurationItem> issues = new List<RiskyConfigurationItem>();
-        if (StringArray.Length > 10)
-        {
-            issues.Add(new RiskyConfigurationItem()
-            {
-                Score = 70,
-                Risk = $"There are more than 10 items in your string array",
-                Recommendation = "Reduce the number of items in the string array."
-            });
-        }
-
-        return issues;
-    }
 }
 ```
