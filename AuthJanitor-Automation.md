@@ -14,10 +14,10 @@ A set of components and cards which can be used to visualize/edit ViewModel obje
 
 # Automation Shared Object Library (AuthJanitor.Automation.Shared)
 ## AuthJanitor.Automation.Shared.DataStores
-Contains interface for and an Azure Blob Storage implementation of Data Store Providers. More information can be found on the "[Automated Notifications](./Automated-Notifications)" page.
+Contains interface for and an Azure Blob Storage implementation of Data Store Providers. More information on Data Stores can be found on the "[Data Stores](./Data-Stores)" page.
 
 ## AuthJanitor.Automation.Shared.Models
-Contains data models which are stored using a Data Store Provider. More information on Data Stores can be found on the "[Data Stores](./Data-Stores)" page.
+Contains data models which are stored using a Data Store Provider.
 
 ## AuthJanitor.Automation.Shared.NotificationProviders
 Contains interface for and a SendGrid implementation of Notification Providers. More information can be found on the "[Automated Notifications](./Automated-Notifications)" page.
