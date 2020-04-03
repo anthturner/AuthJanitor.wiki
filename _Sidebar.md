@@ -5,6 +5,8 @@
 
 :man_mechanic: [Using AuthJanitor Without Automation](/anthturner/AuthJanitor/wiki/Using-AuthJanitor-Without-Automation)
 
+:wave: [Getting Started Managing Secrets](/anthturner/AuthJanitor/wiki/Getting-Started-Managing-Secrets)
+
 ***
 
 ## Extending AuthJanitor
