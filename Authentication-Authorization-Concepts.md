@@ -43,7 +43,7 @@ Similar to the Just-in-Time strategy above, the AuthJanitor Agent's identity con
 
 ## Advantages 👍
 - Same as AuthJanitor Agent Rekeys Just-in-Time.
-- Managed Secrets can be rekeyed on a schedule based on to business continuity needs and/or service availability.
+- Managed Secrets can be rekeyed on a schedule based on business continuity needs and/or service availability.
 
 ## Disadvantages 👎
 - Same as AuthJanitor Agent Rekeys Just-in-Time.
